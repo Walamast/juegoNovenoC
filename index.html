@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Sheriff vs Fantasmas - Arcade Multijugador</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <section id="startPanel" class="panel start-panel">
+      <div class="badge">Arcade multijugador P2P</div>
+      <h1>Sheriff vs Fantasmas</h1>
+      <p class="intro">
+        Juego tipo laberinto arcade: 1 Sheriff contra 5 fantasmas. Un fantasma puede ser controlado desde otro dispositivo y los otros 4 son bots.
+      </p>
+
+      <div class="rules-card">
+        <h2>Corrección de lógica aplicada</h2>
+        <p>
+          Como GitHub Pages solo publica archivos estáticos, la partida usa conexión P2P con código de sala. El dispositivo del Sheriff crea la sala y funciona como host. El dispositivo del fantasma entra con ese código. Cada fantasma tiene 3 vidas; cuando el Sheriff lo come con la tecla E, pierde 1 vida.
+        </p>
+      </div>
+
+      <div class="menu-grid">
+        <button id="btnCreateRoom" class="primary-btn">Crear sala como Sheriff</button>
+        <div class="join-box">
+          <input id="roomInput" type="text" placeholder="Código de sala del Sheriff" autocomplete="off" />
+          <button id="btnJoinRoom" class="secondary-btn">Entrar como Fantasma</button>
+        </div>
+        <button id="btnDemo" class="ghost-btn">Jugar demo local</button>
+      </div>
+
+      <div id="roomBox" class="room-box hidden">
+        <p>Comparte este código con el jugador fantasma:</p>
+        <div class="room-code-row">
+          <strong id="roomCode">---</strong>
+          <button id="copyRoom" class="tiny-btn">Copiar</button>
+        </div>
+        <small>Abre este mismo juego en otro dispositivo, pega el código y presiona “Entrar como Fantasma”.</small>
+      </div>
+
+      <p id="connectionText" class="connection-text">Sin conexión todavía.</p>
+    </section>
+
+    <section class="game-shell">
+      <div class="topbar">
+        <div>
+          <strong id="roleLabel">Rol: sin elegir</strong>
+          <span id="statusLabel">Listo para iniciar</span>
+        </div>
+        <div class="top-actions">
+          <button id="btnRestart" class="tiny-btn hidden">Reiniciar</button>
+          <button id="btnBack" class="tiny-btn">Menú</button>
+        </div>
+      </div>
+
+      <div class="game-layout">
+        <canvas id="gameCanvas" width="960" height="640" aria-label="Mapa del juego Sheriff vs Fantasmas"></canvas>
+
+        <aside class="hud panel">
+          <h2>Panel</h2>
+          <div class="hud-row"><span>Tiempo</span><strong id="timerHud">03:00</strong></div>
+          <div class="hud-row"><span>Sheriff</span><strong id="sheriffHud">WASD + E</strong></div>
+          <div class="hud-row"><span>Fantasma real</span><strong id="ghostHud">3 vidas</strong></div>
+          <div class="hud-row"><span>Bots activos</span><strong id="botsHud">4</strong></div>
+          <div class="hud-row"><span>Estado</span><strong id="matchHud">Esperando rol</strong></div>
+
+          <hr />
+          <h3>Habilidades de fantasmas</h3>
+          <p><span class="dot speed"></span> Velocidad: se mueve más rápido por unos segundos.</p>
+          <p><span class="dot shield"></span> Escudo: bloquea una comida del Sheriff.</p>
+          <p><span class="dot slow"></span> Lento: reduce la velocidad del Sheriff.</p>
+          <p><span class="dot life"></span> Vida: recupera 1 vida si no está al máximo.</p>
+          <p><span class="dot hide"></span>Sombra: se vuelve difícil de ver por poco tiempo.</p>
+        </aside>
+      </div>
+
+      <div id="mobileControls" class="mobile-controls hidden">
+        <div id="touchPad" class="touch-pad">
+          <div id="stick" class="stick"></div>
+          <span>Mueve el fantasma</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="https://unpkg.com/peerjs@1.5.5/dist/peerjs.min.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
